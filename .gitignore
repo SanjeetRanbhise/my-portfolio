@@ -23,3 +23,5 @@ Thumbs.db
 # Original files kept locally, not published
 assets/cybersecurity/Quickjheal3.jpeg
 assets/resume/
+.wrangler/
+.dev.vars*
