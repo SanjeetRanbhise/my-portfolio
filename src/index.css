@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+@theme {
+  /* Naruto Shippuden Cinematic Palette */
+  --color-obsidian: #0b060a;
+  --color-night-indigo: #0d111d;
+  --color-charcoal: #120c12;
+  --color-steel: #2c242e;
+
+  --color-ink: #f8fafc;
+  --color-ash: #cbd5e1;
+  --color-graphite: #94a3b8;
+
+  --color-crimson: #d9142b;
+  --color-crimson-bright: #ff1f3d;
+  --color-crimson-deep: #6b0612;
+  --color-ember: #fb7185;
+
+  --color-chakra: #38bdf8;
+  --color-chakra-deep: #0284c7;
+  --color-raijin-gold: #f0b429;
+  --color-raijin-gold-bright: #fde047;
+
+  /* Typography */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-raijin: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --accent-crimson: #d9142b;
+  --accent-chakra: #38bdf8;
+  --accent-gold: #f0b429;
+}
+
+html {
+  background-color: #0b060a;
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #0b060a;
+  overflow-x: hidden;
+}
+
+/* Cinematic Shippuden Night Sky */
+.shippuden-sky {
+  background:
+    radial-gradient(ellipse 68% 62% at 76% 42%, rgba(168, 12, 32, 0.48) 0%, rgba(102, 7, 20, 0.24) 38%, transparent 72%),
+    radial-gradient(ellipse 56% 52% at 14% 78%, rgba(14, 165, 233, 0.24) 0%, rgba(7, 89, 133, 0.12) 42%, transparent 74%),
+    radial-gradient(ellipse 46% 38% at 22% 16%, rgba(240, 180, 41, 0.12) 0%, transparent 66%),
+    linear-gradient(135deg, #100509 0%, #0d0810 42%, #090e1c 74%, #150509 100%);
+}
+
+[data-mangekyo="true"] .shippuden-sky {
+  background:
+    radial-gradient(ellipse 74% 68% at 76% 42%, rgba(220, 12, 38, 0.62) 0%, rgba(120, 4, 18, 0.32) 40%, transparent 74%),
+    radial-gradient(ellipse 52% 48% at 14% 78%, rgba(56, 189, 248, 0.18) 0%, rgba(2, 132, 199, 0.08) 44%, transparent 72%),
+    linear-gradient(135deg, #1b0308 0%, #12040a 46%, #0b0712 78%, #220409 100%);
+}
+
+/* Subtle film grain */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Flying Raijin fast directional sweep on CTAs */
+.raijin-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.raijin-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-140%) skewX(-24deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(253, 224, 71, 0.36) 35%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(56, 189, 248, 0.36) 65%,
+    transparent 100%
+  );
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.raijin-btn:hover::after {
+  transform: translateX(140%) skewX(-24deg);
+}
+
+:focus-visible {
+  outline: 2px solid #ff1f3d;
+  outline-offset: 2px;
+}
+
+/* --- Keyframes --- */
+@keyframes sharingan-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sharingan-breathe {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 22px rgba(217, 20, 43, 0.65))
+      drop-shadow(0 0 60px rgba(217, 20, 43, 0.32));
+  }
+  50% {
+    filter: drop-shadow(0 0 38px rgba(255, 31, 61, 0.92))
+      drop-shadow(0 0 92px rgba(217, 20, 43, 0.48));
+  }
+}
+
+@keyframes cloud-drift-right {
+  0% {
+    transform: translateX(-18px) translateY(0px);
+  }
+  50% {
+    transform: translateX(28px) translateY(-10px);
+  }
+  100% {
+    transform: translateX(-18px) translateY(0px);
+  }
+}
+
+@keyframes cloud-drift-left {
+  0% {
+    transform: translateX(22px) translateY(0px);
+  }
+  50% {
+    transform: translateX(-26px) translateY(10px);
+  }
+  100% {
+    transform: translateX(22px) translateY(0px);
+  }
+}
+
+@keyframes smoke-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate3d(26px, -18px, 0) scale(1.1);
+    opacity: 0.85;
+  }
+}
+
+@keyframes chakra-rise {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-170px) translateX(22px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes raijin-streak {
+  0% {
+    transform: translateX(-120%) skewX(-24deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(460%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes raijin-flash-slash {
+  0% {
+    transform: translateX(-120%) skewX(-28deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(180%) skewX(-28deg);
+    opacity: 0;
+  }
+}
+
+@keyframes genjutsu-ripple {
+  0% {
+    transform: scale(0.25);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+@keyframes kunai-hover {
+  0%,
+  100% {
+    transform: rotate(-36deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-34deg) translateY(-7px);
+  }
+}
+
+.animate-sharingan-spin {
+  animation: sharingan-spin 28s linear infinite;
+}
+
+.animate-sharingan-spin-fast {
+  animation: sharingan-spin 12s linear infinite;
+}
+
+.animate-sharingan-spin-reverse {
+  animation: sharingan-spin 42s linear infinite reverse;
+}
+
+.animate-sharingan-breathe {
+  animation: sharingan-breathe 3.8s ease-in-out infinite;
+}
+
+.animate-cloud-drift-right {
+  animation: cloud-drift-right var(--cloud-duration, 18s) ease-in-out infinite;
+}
+
+.animate-cloud-drift-left {
+  animation: cloud-drift-left var(--cloud-duration, 22s) ease-in-out infinite;
+}
+
+.animate-smoke-drift {
+  animation: smoke-drift 14s ease-in-out infinite;
+}
+
+.animate-chakra-rise {
+  animation: chakra-rise var(--float-duration, 9s) ease-in-out var(--float-delay, 0s) infinite;
+}
+
+.animate-raijin-streak {
+  animation: raijin-streak 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-raijin-flash-slash {
+  animation: raijin-flash-slash 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-genjutsu-ripple {
+  animation: genjutsu-ripple 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-kunai-hover {
+  animation: kunai-hover 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .raijin-btn::after {
+    transition: none;
+    display: none;
+  }
+  .animate-sharingan-spin,
+  .animate-sharingan-spin-fast,
+  .animate-sharingan-spin-reverse,
+  .animate-sharingan-breathe,
+  .animate-cloud-drift-right,
+  .animate-cloud-drift-left,
+  .animate-smoke-drift,
+  .animate-chakra-rise,
+  .animate-raijin-streak,
+  .animate-raijin-flash-slash,
+  .animate-genjutsu-ripple,
+  .animate-kunai-hover {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b060a;
+}
+::-webkit-scrollbar-thumb {
+  background: #3d141d;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d9142b;
+}
