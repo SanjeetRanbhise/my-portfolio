@@ -7,6 +7,10 @@ import { Hero } from './components/sections/Hero'
 import { About } from './components/sections/About'
 import { Skills } from './components/sections/Skills'
 import { Projects } from './components/sections/Projects'
+import { Events } from './components/sections/Events'
+import { Cybersecurity } from './components/sections/Cybersecurity'
+import { Certificates } from './components/sections/Certificates'
+import { Contact } from './components/sections/Contact'
 import { useMangekyoEasterEgg } from './hooks/useMangekyoEasterEgg'
 import { useActiveSection } from './hooks/useActiveSection'
 import { NAV_ITEMS } from './data/profile'
@@ -51,7 +55,6 @@ export function App() {
           tapCount={tapCount}
           onLeafTap={registerLeafTap}
           onToggleMangekyo={toggleMangekyo}
-          onRaijinFlash={triggerRaijinFlash}
         />
 
         <main id="main-content">
@@ -64,6 +67,10 @@ export function App() {
           <About />
           <Skills />
           <Projects onRaijinFlash={triggerRaijinFlash} />
+          <Events />
+          <Cybersecurity />
+          <Certificates />
+          <Contact />
         </main>
 
         {/* Rewarding Shippuden easter-egg notification */}

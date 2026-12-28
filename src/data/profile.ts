@@ -31,8 +31,8 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'about', label: 'About', href: '#about', ready: true },
   { id: 'skills', label: 'Skills', href: '#skills', ready: true },
   { id: 'projects', label: 'Projects', href: '#projects', ready: true },
-  { id: 'events', label: 'Events', href: '#events', ready: false },
-  { id: 'cybersecurity', label: 'Cybersecurity', href: '#cybersecurity', ready: false },
-  { id: 'certificates', label: 'Certificates', href: '#certificates', ready: false },
-  { id: 'contact', label: 'Contact', href: '#contact', ready: false },
+  { id: 'events', label: 'Events', href: '#events', ready: true },
+  { id: 'cybersecurity', label: 'Cybersecurity', href: '#cybersecurity', ready: true },
+  { id: 'certificates', label: 'Certificates', href: '#certificates', ready: true },
+  { id: 'contact', label: 'Contact', href: '#contact', ready: true },
 ]
